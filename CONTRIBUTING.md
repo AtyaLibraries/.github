@@ -18,11 +18,9 @@ repository documentation when its validation steps differ.
 
 ## Branching model
 
-Create a short-lived branch from `development` and open a pull request back to
-`development`. These pull requests are squash-merged.
-
-Release pull requests promote `development` to `master` and must use a merge
-commit so the long-lived branches retain shared history.
+Every repository uses a single long-lived `main` branch (ADR-13). Create a
+short-lived branch from `main` and open a pull request back to `main`. These
+pull requests are squash-merged. There is no `development` or `master` branch.
 
 ## Commit style
 
@@ -39,8 +37,7 @@ Signed-off-by: Your Name <you@example.com>
 
 ## Pull request checklist
 
-- Confirm the pull request targets `development`, except for a release
-  promotion from `development` to `master`.
+- Confirm the pull request targets `main`.
 - Run `dotnet restore`.
 - Run `dotnet format --verify-no-changes`.
 - Run the Release build and applicable tests.
